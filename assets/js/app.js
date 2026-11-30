@@ -15,12 +15,15 @@
     const QUIZ30_Q = root.QUIZ30_QUESTIONS || [];
     const { SORT_ITEMS = [], MEMORY_PAIRS = [] } = root.MINIGAMES_DATA || {};
     const { mountChallenge, shuffleArray, getTypeLabel } = root.ChallengeRenderer;
+    const { GAMES_CATALOG = [] } = root.GamesRegistry || {};
     const Sound = root.SoundFX;
 
     const TEACHER_TOTAL_SEC = 15 * 60; // 15 minut
 
     const state = {
       activeView: 'home',
+      activeCategory: 'all',
+      activeArcadeNumber: 5,
       teams: [
         { name: 'Quyoshlar', score: 0 },
         { name: 'Shamollar', score: 0 }
@@ -70,6 +73,8 @@
     const views = {
       home: $('#view-home'),
       slides: $('#view-slides'),
+      allgames: $('#view-allgames'),
+      arcade: $('#view-arcade'),
       baraban: $('#view-baraban'),
       quiz30: $('#view-quiz30'),
       sort: $('#view-sort'),
@@ -171,6 +176,10 @@
         btn.classList.toggle('is-active', btn.dataset.nav === viewId);
       });
 
+      if (viewId !== 'arcade') {
+        const stage = $('#arcadeStage');
+        if (stage) stage.innerHTML = '';
+      }
       if (viewId === 'slides' && !state.timerStarted && !state.slidesLocked) {
         startTeacherTimer();
       }
@@ -907,6 +916,109 @@
       initMemoryGame();
     });
 
+    // ================= 20 TA O'YIN KATALOGI & ARCADE =================
+    const arcadeCtx = {
+      Sound,
+      addScore,
+      switchTurn,
+      launchConfetti,
+      getTeamName: () => state.teams[state.activeTeam].name,
+      goHomeGrid: () => switchView('allgames')
+    };
+    const arcadeRunners = {
+      ...(root.createGamesArcadeA ? root.createGamesArcadeA(arcadeCtx) : {}),
+      ...(root.createGamesArcadeB ? root.createGamesArcadeB(arcadeCtx) : {})
+    };
+
+    function launchGameEntry(game) {
+      if (!game) return;
+      if (game.mode === 'view' && game.targetView) {
+        switchView(game.targetView);
+        return;
+      }
+      const runner = arcadeRunners[game.id];
+      if (!runner) return;
+
+      state.activeArcadeNumber = game.number;
+      $('#arcadeGameNumber').textContent = `${game.number}-O'YIN • ${game.categoryLabel.toUpperCase()}`;
+      $('#arcadeGameTitle').textContent = `${game.icon} ${game.title}`;
+      $('#arcadeGameDesc').textContent = game.desc;
+      $('#arcadePrevBtn').disabled = game.number <= 1;
+      $('#arcadeNextBtn').disabled = game.number >= GAMES_CATALOG.length;
+
+      switchView('arcade');
+      $$('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.nav === 'allgames');
+      });
+
+      const stage = $('#arcadeStage');
+      stage.innerHTML = '';
+      const sessionEl = document.createElement('div');
+      sessionEl.className = 'arcade-mount-session';
+      stage.appendChild(sessionEl);
+      runner(sessionEl);
+    }
+
+    function renderCatalogGrid(gridEl) {
+      if (!gridEl) return;
+      const filtered = state.activeCategory === 'all'
+        ? GAMES_CATALOG
+        : GAMES_CATALOG.filter((g) => g.category === state.activeCategory);
+
+      gridEl.innerHTML = '';
+      filtered.forEach((game) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'game20-card';
+        card.innerHTML = `
+          <div class="game20-top">
+            <span class="game20-num">${game.number}-O'YIN</span>
+            <span class="game20-pts">${game.pointsLabel}</span>
+          </div>
+          <div class="game20-head">
+            <div class="mode-icon ${game.colorClass}">${game.icon}</div>
+            <div>
+              <h3>${game.title}</h3>
+              <span class="game20-cat">${game.categoryLabel}</span>
+            </div>
+          </div>
+          <p class="game20-desc">${game.desc}</p>
+          <span class="game20-play">O'ynash →</span>
+        `;
+        card.addEventListener('click', () => {
+          Sound.click();
+          launchGameEntry(game);
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    function renderAllCatalogs() {
+      $$('.filter-pill').forEach((pill) => {
+        pill.classList.toggle('is-active', pill.dataset.cat === state.activeCategory);
+      });
+      renderCatalogGrid($('#homeGamesGrid'));
+      renderCatalogGrid($('#allGamesGrid'));
+    }
+
+    $$('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        Sound.click();
+        state.activeCategory = pill.dataset.cat || 'all';
+        renderAllCatalogs();
+      });
+    });
+
+    $('#arcadePrevBtn').addEventListener('click', () => {
+      const target = GAMES_CATALOG.find((g) => g.number === state.activeArcadeNumber - 1);
+      if (target) launchGameEntry(target);
+    });
+
+    $('#arcadeNextBtn').addEventListener('click', () => {
+      const target = GAMES_CATALOG.find((g) => g.number === state.activeArcadeNumber + 1);
+      if (target) launchGameEntry(target);
+    });
+
     // ================= INITIALIZE =================
     renderScoreboard();
     updateTimerUI();
@@ -915,5 +1027,6 @@
     updateBarabanStatusUI();
     renderQuiz30Grid();
     initMemoryGame();
+    renderAllCatalogs();
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

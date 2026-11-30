@@ -8,6 +8,9 @@ const SLIDES = require('../assets/js/data-slides.js');
 const BARABAN = require('../assets/js/data-baraban.js');
 const QUIZ30 = require('../assets/js/data-quiz30.js');
 const MINIGAMES = require('../assets/js/data-minigames.js');
+const REGISTRY = require('../assets/js/games-registry.js');
+const fs = require('node:fs');
+const path = require('node:path');
 
 function validateChallenge(q, sourceLabel) {
   assert.ok(q.id && typeof q.id === 'string', `${sourceLabel}: missing id`);
@@ -123,4 +126,51 @@ test('Mini-games: Sort items and Memory pairs are balanced and valid', () => {
   assert.equal(MINIGAMES.MEMORY_PAIRS.length, 8);
   const pairIds = new Set(MINIGAMES.MEMORY_PAIRS.map((p) => p.id));
   assert.equal(pairIds.size, 8);
+});
+
+test('Games Registry: exact 20 unique games (1..20) and every arcade game (5..20) has a runner', async () => {
+  const catalog = REGISTRY.GAMES_CATALOG;
+  assert.equal(catalog.length, 20, 'Catalog must contain exact 20 games');
+
+  const ids = new Set();
+  const mockCtx = {
+    Sound: { click() {}, correct() {}, wrong() {}, victory() {} },
+    addScore() {},
+    switchTurn() {},
+    launchConfetti() {},
+    getTeamName: () => 'Test',
+    goHomeGrid() {}
+  };
+
+  // Load arcade-a and arcade-b via vm in a clean sandbox
+  const vm = await import('node:vm');
+  const sandbox = {
+    GamesRegistry: REGISTRY,
+    setTimeout,
+    clearTimeout,
+    setInterval,
+    clearInterval
+  };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.resolve('assets/js/games-arcade-a.js'), 'utf8'), sandbox);
+  vm.runInContext(fs.readFileSync(path.resolve('assets/js/games-arcade-b.js'), 'utf8'), sandbox);
+
+  const runners = {
+    ...sandbox.createGamesArcadeA(mockCtx),
+    ...sandbox.createGamesArcadeB(mockCtx)
+  };
+
+  catalog.forEach((g, idx) => {
+    assert.equal(g.number, idx + 1, `Game number mismatch at index ${idx}`);
+    assert.ok(!ids.has(g.id), `Duplicate game id: ${g.id}`);
+    ids.add(g.id);
+    assert.ok(g.title && g.desc && g.icon && g.category);
+    if (g.mode === 'arcade') {
+      assert.equal(typeof runners[g.id], 'function', `Missing arcade runner for ${g.id}`);
+    } else {
+      assert.equal(g.mode, 'view');
+      assert.ok(g.targetView);
+    }
+  });
 });

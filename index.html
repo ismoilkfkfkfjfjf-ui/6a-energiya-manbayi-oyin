@@ -26,10 +26,9 @@
       <nav class="main-nav" aria-label="Asosiy bo'limlar">
         <button type="button" class="nav-btn is-active" data-nav="home">🏠 Bosh sahifa</button>
         <button type="button" class="nav-btn" data-nav="slides">📖 Mavzu tushuntirish <span class="nav-badge" id="navTimerBadge">15:00</span></button>
+        <button type="button" class="nav-btn" data-nav="allgames">🎮 20 ta O'yin</button>
         <button type="button" class="nav-btn" data-nav="baraban">🎡 1-O'yin: Baraban</button>
         <button type="button" class="nav-btn" data-nav="quiz30">🎯 2-O'yin: 30 ta Savol</button>
-        <button type="button" class="nav-btn" data-nav="sort">♻️ 3-O'yin: Saralash</button>
-        <button type="button" class="nav-btn" data-nav="memory">🔗 4-O'yin: Juftliklar</button>
       </nav>
 
       <div class="topbar-actions">
@@ -86,11 +85,12 @@
             <h2>Mavzu: <span class="text-gradient">Energiya Manbayi</span></h2>
             <p class="hero-lead">
               O'qituvchi uchun <strong>15 daqiqalik taymerli 12 ta interaktiv slayd</strong> va o'quvchilar uchun
-              <strong>100–700 ballik Baraban Random</strong> hamda <strong>30 ta har xil savol-javob va mini-o'yinlar</strong>!
+              <strong>100–700 ballik Baraban Random</strong>, <strong>30 ta savol-javob</strong> hamda jami <strong>20 ta har xil o'yinlar</strong>!
             </p>
             <div class="hero-cta-row">
               <button type="button" class="btn btn-emerald btn-lg" data-nav="slides">📖 Mavzu Tushuntirish (15:00)</button>
               <button type="button" class="btn btn-gold btn-lg" data-nav="baraban">🎡 O'yinga Kirish (1-O'yin: Baraban)</button>
+              <button type="button" class="btn btn-primary btn-lg" data-nav="allgames">🎮 Barcha 20 ta O'yin</button>
             </div>
           </div>
           <div class="hero-stats-grid">
@@ -104,51 +104,69 @@
             </div>
             <div class="stat-tile">
               <span class="stat-num">30 ta</span>
-              <span class="stat-label">Savol-javob & har xil mini-o'yinlar</span>
+              <span class="stat-label">2-O'yinda savol-javob arenasi</span>
             </div>
             <div class="stat-tile">
-              <span class="stat-num">4 xil</span>
-              <span class="stat-label">Mustaqil interaktiv o'yin rejimi</span>
+              <span class="stat-num">20 ta</span>
+              <span class="stat-label">Har xil interaktiv o'yinlar to'plami</span>
             </div>
           </div>
         </div>
 
-        <div class="modes-grid">
-          <article class="mode-card" data-nav="slides">
-            <div class="mode-icon mode-icon-emerald">📖</div>
-            <h3>Mavzu Tushuntirish</h3>
-            <p>12 ta zamonaviy illyustratsiyali slayd va avtomatik 15 minutlik ustoz taymeri. Vaqt tugaganda slaydlar qulflanib o'yinga yo'naltiradi.</p>
-            <span class="mode-link">Slaydlarni ochish →</span>
-          </article>
-
-          <article class="mode-card" data-nav="baraban">
-            <div class="mode-icon mode-icon-gold">🎡</div>
-            <h3>1-O'yin: Baraban Random</h3>
-            <p>O'yinga kirganda baraban aylantiriladi: 100 dan 700 gacha ball tushadi (masalan 500) va aynan o'sha ballga mos darajadagi savol ochiladi!</p>
-            <span class="mode-link">Barabanni aylantirish →</span>
-          </article>
-
-          <article class="mode-card" data-nav="quiz30">
-            <div class="mode-icon mode-icon-cyan">🎯</div>
-            <h3>2-O'yin: 30 ta Savol-Javob</h3>
-            <p>1 dan 30 gacha raqamlangan 30 ta interaktiv o'yin: testlar, to'g'ri/noto'g'ri, juftlash, zanjir tuzish va saralash topshiriqlari!</p>
-            <span class="mode-link">30 ta o'yinga kirish →</span>
-          </article>
-
-          <article class="mode-card" data-nav="sort">
-            <div class="mode-icon mode-icon-purple">♻️</div>
-            <h3>3-O'yin: Tezkor Saralash</h3>
-            <p>45 soniyada energiya manbalarini Qayta tiklanadigan va Tiklanmaydigan guruhlarga tezkor ajratib kombo-ballar to'plang!</p>
-            <span class="mode-link">Saralashni boshlash →</span>
-          </article>
-
-          <article class="mode-card" data-nav="memory">
-            <div class="mode-icon mode-icon-pink">🔗</div>
-            <h3>4-O'yin: Energiya Juftliklari</h3>
-            <p>16 ta kartochka ortida yashiringan energiya manbayi va unga mos stansiya juftliklarini xotira yordamida toping!</p>
-            <span class="mode-link">Juftliklarni ochish →</span>
-          </article>
+        <div class="catalog-header" style="margin-top:26px;">
+          <div>
+            <span class="section-kicker">🎮 TO'LIQ O'YINLAR KATALOGI</span>
+            <h2 style="margin:2px 0 4px;">Barcha 20 ta O'yin (1-dan 20-gacha)</h2>
+            <p class="section-desc">Istagan o'yinni tanlab jamoangiz uchun ball to'plang!</p>
+          </div>
+          <div class="filter-pills" id="homeFilterPills">
+            <button type="button" class="filter-pill is-active" data-cat="all">Barchasi (20)</button>
+            <button type="button" class="filter-pill" data-cat="quiz">🎯 Omad & Viktorina</button>
+            <button type="button" class="filter-pill" data-cat="sim">⚙️ Simulyator</button>
+            <button type="button" class="filter-pill" data-cat="logic">🧩 Mantiq & Zanjir</button>
+            <button type="button" class="filter-pill" data-cat="speed">⚡ Tezkor & Ekologiya</button>
+          </div>
         </div>
+
+        <div class="games20-grid" id="homeGamesGrid"></div>
+      </section>
+
+      <!-- VIEW: ALL 20 GAMES HUB -->
+      <section id="view-allgames" class="view">
+        <div class="catalog-header">
+          <div>
+            <span class="section-kicker">🎮 6-"A" SINF • ENERGIYA MANBAYI</span>
+            <h2 style="margin:2px 0 4px;">20 ta Har Xil Interaktiv O'yinlar</h2>
+            <p class="section-desc">Har bir o'yin "Energiya manbayi" mavzusini amaliy, qiziqarli va jamoaviy tarzda mustahkamlaydi.</p>
+          </div>
+          <div class="filter-pills" id="allGamesFilterPills">
+            <button type="button" class="filter-pill is-active" data-cat="all">Barchasi (20)</button>
+            <button type="button" class="filter-pill" data-cat="quiz">🎯 Omad & Viktorina</button>
+            <button type="button" class="filter-pill" data-cat="sim">⚙️ Simulyator</button>
+            <button type="button" class="filter-pill" data-cat="logic">🧩 Mantiq & Zanjir</button>
+            <button type="button" class="filter-pill" data-cat="speed">⚡ Tezkor & Ekologiya</button>
+          </div>
+        </div>
+
+        <div class="games20-grid" id="allGamesGrid"></div>
+      </section>
+
+      <!-- VIEW: ARCADE STAGE FOR GAMES 5-20 -->
+      <section id="view-arcade" class="view">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" id="arcadeGameNumber">5-O'YIN</span>
+            <h2 id="arcadeGameTitle">O'yin nomi</h2>
+            <p class="section-desc" id="arcadeGameDesc"></p>
+          </div>
+          <div class="section-controls">
+            <button type="button" id="arcadePrevBtn" class="btn btn-outline btn-sm">← Oldingi o'yin</button>
+            <button type="button" id="arcadeNextBtn" class="btn btn-outline btn-sm">Keyingi o'yin →</button>
+            <button type="button" class="btn btn-primary btn-sm" data-nav="allgames">🎮 Barcha 20 ta o'yin</button>
+          </div>
+        </div>
+
+        <div class="minigame-stage" id="arcadeStage"></div>
       </section>
 
       <!-- VIEW 2: SLIDES (15:00 TEACHER TIMER) -->
@@ -328,8 +346,7 @@
           <li><strong>📖 Mavzu tushuntirish (15:00):</strong> O'qituvchiga "Energiya manbayi" mavzusini 12 ta slayd orqali tushuntirish uchun 15 daqiqa vaqt beriladi. Vaqt tugagach slaydlar yopiladi va o'yinlarga yo'llanadi.</li>
           <li><strong>🎡 1-O'yin — Baraban Random:</strong> Baraban 100 dan 700 ballgacha sektorlarga bo'lingan. Qaysi ball tushsa (masalan 500), aynan o'sha qiyinlik va balldagi savol chiqadi.</li>
           <li><strong>🎯 2-O'yin — 30 ta Savol-Javob:</strong> 1 dan 30 gacha raqamlangan 30 ta turli xil topshiriq (Test, To'g'ri/Noto'g'ri, Juftlash, Zanjir tuzish, Saralash).</li>
-          <li><strong>♻️ 3-O'yin — Tezkor Saralash:</strong> 45 soniyalik tezkor saralash musobaqasi. Ketma-ket to'g'ri javoblar kombo-ball beradi!</li>
-          <li><strong>🔗 4-O'yin — Energiya Juftliklari:</strong> 16 ta yopiq kartochkadan manba va stansiya juftliklarini toping (+100 ball).</li>
+          <li><strong>🎮 3–20 O'yinlar:</strong> Tezkor saralash, Xotira juftliklari, Ha/Yo'q blits, Quyosh/Shamol/GES simulyatorlari, Detektiv, Zanjir konstruktori, Yashil shahar qurish, So'z o'yini, Taqqoslash tarozisi, Ilmiy qopqon, CO₂ qutqaruvchisi, Energiya matematikasi, O'zbekiston xaritasi, Kategoriyalar ovchisi, "Kimman men?" va Katta Final!</li>
           <li><strong>👥 Jamoalar:</strong> Yuqori panelda 2 jamoa nomini tahrirlash va navbatni kuzatish mumkin. Yakunda <em>"🏆 G'olib"</em> tugmasi orqali tantanali taqdirlash o'tkazing!</li>
         </ul>
       </div>
@@ -355,6 +372,9 @@
   <script defer src="assets/js/data-quiz30.js"></script>
   <script defer src="assets/js/data-minigames.js"></script>
   <script defer src="assets/js/challenge-renderer.js"></script>
+  <script defer src="assets/js/games-registry.js"></script>
+  <script defer src="assets/js/games-arcade-a.js"></script>
+  <script defer src="assets/js/games-arcade-b.js"></script>
   <script defer src="assets/js/app.js"></script>
 </body>
 </html>

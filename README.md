@@ -26,9 +26,26 @@
   - Guruhga Ajratish (saralash)
 - Ham tartib bo'yicha (1 → 30), ham istagan kartochkani tanlab o'ynash mumkin.
 
-### 4. ♻️ 3-O'yin: Tezkor Saralash & 🔗 4-O'yin: Energiya Juftliklari
-- **Tezkor Saralash:** 45 soniyada energiya manbalarini Qayta tiklanadigan va Qayta tiklanmaydigan savatchalarga ajratib seriya-ballar to'plash.
-- **Energiya Juftliklari:** 16 ta yopiq kartochkadan manba va stansiya juftliklarini xotira yordamida topish.
+### 4. 🎮 3-dan 20-gacha Har Xil Interaktiv O'yinlar (Jami 20 ta O'yin!)
+Platformada Baraban va 30 ta savoldan tashqari yana **18 ta mustaqil o'yin** mavjud:
+- **3-O'yin:** ♻️ Tezkor Saralash (45s)
+- **4-O'yin:** 🔗 Energiya Juftliklari (16 ta kartochka)
+- **5-O'yin:** ⚡ Ha / Yo'q Blits Marafoni
+- **6-O'yin:** ☀️ Quyosh Paneli Burchak Simulyatori
+- **7-O'yin:** 💨 Shamol Turbinasi Muvozanati
+- **8-O'yin:** 💧 GES To'g'on Boshqaruvi
+- **9-O'yin:** 💡 Energiya Tejash Detektivi
+- **10-O'yin:** 🔌 Energiya Zanjiri Konstruktori
+- **11-O'yin:** 🏙️ Yashil Shahar Quruvchisi
+- **12-O'yin:** 🔤 Tabiiy Fan So'z O'yini (Anagramma)
+- **13-O'yin:** ⚖️ Taqqoslash Tarozisi
+- **14-O'yin:** 🕵️ Ilmiy Qopqon (Xato Fikrni Top)
+- **15-O'yin:** 🌡️ CO₂ va Sayyora Qutqaruvchisi
+- **16-O'yin:** 🔢 Elektr Tejash Matematikasi
+- **17-O'yin:** 🗺️ O'zbekiston Energiya Xaritasi
+- **18-O'yin:** 🫧 Kategoriyalar Ovchisi
+- **19-O'yin:** 🎭 "Kimman Men?" Topishmoq
+- **20-O'yin:** 🏆 Katta Final — Energiya Chempioni
 
 ### 5. 👥 2 ta Jamoa Rejimi va Avtonom Ishlash
 - Yuqori panelda 2 jamoa nomini tahrirlash va navbatni boshqarish mumkin.
