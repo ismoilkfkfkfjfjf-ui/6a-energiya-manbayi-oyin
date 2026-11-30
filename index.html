@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-"A" Sinf Tabiiy Fan | Energiya Manbayi — Slaydlar va 30+ Interaktiv O'yinlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" data-nav="home" title="Bosh sahifaga qaytish">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <span class="brand-kicker">6-"A" SINF • TABIIY FAN</span>
+          <h1 class="brand-title">Energiya Manbayi</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Asosiy bo'limlar">
+        <button type="button" class="nav-btn is-active" data-nav="home">🏠 Bosh sahifa</button>
+        <button type="button" class="nav-btn" data-nav="slides">📖 Mavzu tushuntirish <span class="nav-badge" id="navTimerBadge">15:00</span></button>
+        <button type="button" class="nav-btn" data-nav="baraban">🎡 1-O'yin: Baraban</button>
+        <button type="button" class="nav-btn" data-nav="quiz30">🎯 2-O'yin: 30 ta Savol</button>
+        <button type="button" class="nav-btn" data-nav="sort">♻️ 3-O'yin: Saralash</button>
+        <button type="button" class="nav-btn" data-nav="memory">🔗 4-O'yin: Juftliklar</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="soundToggleBtn" class="icon-btn" title="Ovozni yoqish / o'chirish" aria-label="Ovozni yoqish yoki o'chirish">🔊</button>
+        <button type="button" id="rulesBtn" class="btn btn-ghost btn-sm">📋 Qoidalar</button>
+        <button type="button" id="finishGameBtn" class="btn btn-gold btn-sm">🏆 G'olib</button>
+      </div>
+    </header>
+
+    <!-- TEAM SCOREBOARD STRIP -->
+    <section class="scoreboard-strip" aria-label="Jamoalar hisobi">
+      <div class="team-card is-active" id="teamCard0" data-team="0">
+        <div class="team-left">
+          <span class="team-avatar">☀️</span>
+          <div class="team-info">
+            <input type="text" id="teamName0" class="team-name-input" value="Quyoshlar" maxlength="20" aria-label="1-jamoa nomi" />
+            <span class="team-turn-pill" id="turnBadge0">NAVBAT SHU JAMOADA</span>
+          </div>
+        </div>
+        <div class="team-score-box">
+          <span class="team-score" id="teamScore0">0</span>
+          <span class="team-unit">ball</span>
+        </div>
+      </div>
+
+      <div class="turn-switcher">
+        <button type="button" id="switchTurnBtn" class="btn btn-outline btn-sm" title="Navbatni almashtirish">⇄ Navbatni almashtir</button>
+        <button type="button" id="resetScoresBtn" class="btn btn-ghost btn-xs" title="Ballarni nolga qaytarish">↺ Hisobni tiklash</button>
+      </div>
+
+      <div class="team-card" id="teamCard1" data-team="1">
+        <div class="team-left">
+          <span class="team-avatar">💨</span>
+          <div class="team-info">
+            <input type="text" id="teamName1" class="team-name-input" value="Shamollar" maxlength="20" aria-label="2-jamoa nomi" />
+            <span class="team-turn-pill hidden" id="turnBadge1">NAVBAT SHU JAMOADA</span>
+          </div>
+        </div>
+        <div class="team-score-box">
+          <span class="team-score" id="teamScore1">0</span>
+          <span class="team-unit">ball</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="view is-active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-chip">🔬 6-"A" SINF INTERAKTIV DARS VA BELLASHUV PLATFORMASI</span>
+            <h2>Mavzu: <span class="text-gradient">Energiya Manbayi</span></h2>
+            <p class="hero-lead">
+              O'qituvchi uchun <strong>15 daqiqalik taymerli 12 ta interaktiv slayd</strong> va o'quvchilar uchun
+              <strong>100–700 ballik Baraban Random</strong> hamda <strong>30 ta har xil savol-javob va mini-o'yinlar</strong>!
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-emerald btn-lg" data-nav="slides">📖 Mavzu Tushuntirish (15:00)</button>
+              <button type="button" class="btn btn-gold btn-lg" data-nav="baraban">🎡 O'yinga Kirish (1-O'yin: Baraban)</button>
+            </div>
+          </div>
+          <div class="hero-stats-grid">
+            <div class="stat-tile">
+              <span class="stat-num">15:00</span>
+              <span class="stat-label">O'qituvchi tushuntirish vaqti (12 slayd)</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">100–700</span>
+              <span class="stat-label">Baraban ballari (35 ta saralangan savol)</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">30 ta</span>
+              <span class="stat-label">Savol-javob & har xil mini-o'yinlar</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">4 xil</span>
+              <span class="stat-label">Mustaqil interaktiv o'yin rejimi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card" data-nav="slides">
+            <div class="mode-icon mode-icon-emerald">📖</div>
+            <h3>Mavzu Tushuntirish</h3>
+            <p>12 ta zamonaviy illyustratsiyali slayd va avtomatik 15 minutlik ustoz taymeri. Vaqt tugaganda slaydlar qulflanib o'yinga yo'naltiradi.</p>
+            <span class="mode-link">Slaydlarni ochish →</span>
+          </article>
+
+          <article class="mode-card" data-nav="baraban">
+            <div class="mode-icon mode-icon-gold">🎡</div>
+            <h3>1-O'yin: Baraban Random</h3>
+            <p>O'yinga kirganda baraban aylantiriladi: 100 dan 700 gacha ball tushadi (masalan 500) va aynan o'sha ballga mos darajadagi savol ochiladi!</p>
+            <span class="mode-link">Barabanni aylantirish →</span>
+          </article>
+
+          <article class="mode-card" data-nav="quiz30">
+            <div class="mode-icon mode-icon-cyan">🎯</div>
+            <h3>2-O'yin: 30 ta Savol-Javob</h3>
+            <p>1 dan 30 gacha raqamlangan 30 ta interaktiv o'yin: testlar, to'g'ri/noto'g'ri, juftlash, zanjir tuzish va saralash topshiriqlari!</p>
+            <span class="mode-link">30 ta o'yinga kirish →</span>
+          </article>
+
+          <article class="mode-card" data-nav="sort">
+            <div class="mode-icon mode-icon-purple">♻️</div>
+            <h3>3-O'yin: Tezkor Saralash</h3>
+            <p>45 soniyada energiya manbalarini Qayta tiklanadigan va Tiklanmaydigan guruhlarga tezkor ajratib kombo-ballar to'plang!</p>
+            <span class="mode-link">Saralashni boshlash →</span>
+          </article>
+
+          <article class="mode-card" data-nav="memory">
+            <div class="mode-icon mode-icon-pink">🔗</div>
+            <h3>4-O'yin: Energiya Juftliklari</h3>
+            <p>16 ta kartochka ortida yashiringan energiya manbayi va unga mos stansiya juftliklarini xotira yordamida toping!</p>
+            <span class="mode-link">Juftliklarni ochish →</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SLIDES (15:00 TEACHER TIMER) -->
+      <section id="view-slides" class="view">
+        <div class="slides-toolbar">
+          <div class="timer-panel" id="teacherTimerPanel">
+            <span class="timer-label">⏳ Ustoz tushuntirish vaqti:</span>
+            <span class="timer-clock" id="teacherTimerClock">15:00</span>
+            <div class="timer-bar-wrap">
+              <div class="timer-bar-fill" id="teacherTimerBar" style="width: 100%"></div>
+            </div>
+            <button type="button" id="timerToggleBtn" class="btn btn-outline btn-xs">⏸ Pauza</button>
+          </div>
+
+          <div class="slide-progress-info">
+            <span id="slideCounterText" class="pill pill-points">1 / 12 Slayd</span>
+            <button type="button" class="btn btn-gold btn-sm" data-nav="baraban">🎡 1-O'yin: Barabanga O'tish</button>
+          </div>
+        </div>
+
+        <div class="slide-stage-wrap">
+          <article class="slide-card" id="slideCard"></article>
+
+          <!-- LOCKED OVERLAY WHEN 15:00 ENDS -->
+          <div class="slide-lock-overlay hidden" id="slideLockOverlay" role="dialog" aria-modal="true" aria-labelledby="slideLockTitle">
+            <div class="slide-lock-box">
+              <button type="button" id="emergencyUnlockBtn" class="lock-icon-btn" title="Ustoz uchun favqulodda qayta ochish (2 marta bosing)">🔒</button>
+              <h3 id="slideLockTitle">15 daqiqalik vaqt tugadi, ustoz!</h3>
+              <p>Mavzuni tushuntirish uchun ajratilgan 15 minutlik vaqt nihoyasiga yetdi. Endi 6-"A" sinf o'quvchilari bilan o'yinlarni boshlaymiz!</p>
+              <div class="lock-actions">
+                <button type="button" class="btn btn-gold btn-lg" data-nav="baraban">🎡 1-O'yin: Barabanga Kirish</button>
+                <button type="button" class="btn btn-cyan btn-lg" data-nav="quiz30">🎯 2-O'yin: 30 ta Savol-Javob</button>
+              </div>
+              <span class="lock-hint">Ustoz maslahati: Zarurat bo'lsa qulf belgisini (🔒) 2 marta tez bosib vaqtni tiklashingiz mumkin.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slides-footer">
+          <button type="button" id="prevSlideBtn" class="btn btn-outline">← Oldingi slayd</button>
+          <div class="slide-dots" id="slideDots" aria-label="Slaydlar ro'yxati"></div>
+          <button type="button" id="nextSlideBtn" class="btn btn-primary">Keyingi slayd →</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: GAME 1 — BARABAN RANDOM (100 - 700) -->
+      <section id="view-baraban" class="view">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">🎡 1-O'YIN • OMAD BARABANI</span>
+            <h2>Baraban Random (100 — 700 Ball)</h2>
+            <p class="section-desc">Barabanni aylantiring! Qaysi ball (100 dan 700 gacha) tushsa, aynan o'sha ballik darajadagi savol ochiladi.</p>
+          </div>
+          <div class="section-controls">
+            <span class="pill pill-type" id="barabanRemainingBadge">Qolgan savollar: 35 / 35</span>
+            <button type="button" id="resetBarabanBtn" class="btn btn-ghost btn-sm">↺ Baraban savollarini yangilash</button>
+          </div>
+        </div>
+
+        <div class="baraban-layout">
+          <div class="wheel-column">
+            <div class="wheel-stage">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <div class="wheel-rotator" id="wheelRotator">
+                <svg id="wheelSvg" viewBox="-210 -210 420 420" class="wheel-svg" role="img" aria-label="100 dan 700 gacha ball barabani"></svg>
+              </div>
+              <button type="button" id="wheelCenterBtn" class="wheel-hub" aria-label="Barabanni aylantirish">
+                <span>AYLANTIR</span>
+              </button>
+            </div>
+
+            <div class="wheel-result-banner" id="wheelResultBanner">
+              🎯 <strong>Navbat: <span id="wheelTurnName">Quyoshlar</span></strong> — Boshlash uchun barabanni aylantiring!
+            </div>
+
+            <button type="button" id="spinWheelBtn" class="btn btn-gold btn-xl">🎡 BARABANNI AYLANTIRISH</button>
+
+            <div class="tier-status-strip" id="tierStatusStrip" aria-label="Ball turlari bo'yicha qolgan savollar"></div>
+          </div>
+
+          <div class="challenge-column">
+            <div class="challenge-card-shell" id="barabanChallengeShell">
+              <div class="empty-stage">
+                <div class="empty-emoji">🎡</div>
+                <h3>Baraban natijasini kutyapmiz!</h3>
+                <p>Chap tomondagi <strong>"BARABANNI AYLANTIRISH"</strong> tugmasini bosing. Masalan, <strong>500 ball</strong> tushsa — bu yerda 500 ballik savol darhol ochiladi.</p>
+                <div class="empty-chips">
+                  <span>100 • Oson</span>
+                  <span>300 • O'rta</span>
+                  <span>500 • Kuchli</span>
+                  <span>700 • Super!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: GAME 2 — 30 TA SAVOL-JAVOB -->
+      <section id="view-quiz30" class="view">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">🎯 2-O'YIN • KATTA ARENA</span>
+            <h2>Savol-Javob (30 ta Interaktiv O'yin)</h2>
+            <p class="section-desc">1 dan 30 gacha bo'lgan barcha savol va mini-topshiriqlarni ketma-ket yoki istagan raqamni tanlab bajaring.</p>
+          </div>
+          <div class="section-controls">
+            <span class="pill pill-points" id="quiz30ProgressPill">Bajarildi: 0 / 30</span>
+            <button type="button" id="startSequentialQuizBtn" class="btn btn-primary btn-sm">▶ Keyingi ochilmaganni boshlash</button>
+            <button type="button" id="resetQuiz30Btn" class="btn btn-ghost btn-sm">↺ 30 talikni tiklash</button>
+          </div>
+        </div>
+
+        <div class="quiz30-progress-bar">
+          <div class="quiz30-progress-fill" id="quiz30ProgressFill" style="width: 0%"></div>
+        </div>
+
+        <div id="quiz30ActiveStage" class="quiz30-active-stage hidden"></div>
+
+        <div class="quiz30-grid" id="quiz30Grid"></div>
+      </section>
+
+      <!-- VIEW 5: GAME 3 — TEZKOR SARALASH -->
+      <section id="view-sort" class="view">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">♻️ 3-O'YIN • TEZKOR MUSOBAQA</span>
+            <h2>Manbalarni Saralash (45 soniya)</h2>
+            <p class="section-desc">Chiqayotgan energiya manbasini <strong>Qayta tiklanadigan</strong> yoki <strong>Qayta tiklanmaydigan</strong> savatchasiga tezda ajrating!</p>
+          </div>
+          <div class="section-controls">
+            <span class="pill pill-points" id="sortTimerPill">⏱ 45s</span>
+            <span class="pill pill-type" id="sortScorePill">Joriy ball: 0</span>
+            <span class="pill pill-tag" id="sortStreakPill">🔥 Seriya: 0</span>
+          </div>
+        </div>
+
+        <div class="minigame-stage" id="sortStage">
+          <div class="empty-stage">
+            <div class="empty-emoji">♻️</div>
+            <h3>Tezkor Saralashga tayyormisiz?</h3>
+            <p>Navbatdagi jamoa (<strong id="sortTeamLabel">Quyoshlar</strong>) 45 soniya ichida iloji boricha ko'proq manbani to'g'ri ajratib, jamoa hisobiga ball qo'shadi!</p>
+            <button type="button" id="startSortGameBtn" class="btn btn-emerald btn-xl">▶ Saralash O'yinini Boshlash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: GAME 4 — ENERGIYA JUFTLIKLARI (MEMORY MATCH) -->
+      <section id="view-memory" class="view">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">🔗 4-O'YIN • XOTIRA VA MANTIQ</span>
+            <h2>Energiya Juftliklari (16 ta Kartochka)</h2>
+            <p class="section-desc">Har bir energiya manbayi va unga mos elektr stansiyasi yoki mahsulot juftligini toping! Har bir topilgan juftlik jamoaga +100 ball beradi.</p>
+          </div>
+          <div class="section-controls">
+            <span class="pill pill-points" id="memoryPairsPill">Topildi: 0 / 8</span>
+            <button type="button" id="resetMemoryBtn" class="btn btn-outline btn-sm">↺ Kartochkalarni aralashtirish</button>
+          </div>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- RULES / BIO MODAL -->
+  <div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="rulesModalTitle">📋 Dars & O'yin Qoidalari (6-"A" Sinf)</h3>
+        <button type="button" class="modal-close" id="closeRulesBtn" aria-label="Yopish">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="rules-list">
+          <li><strong>📖 Mavzu tushuntirish (15:00):</strong> O'qituvchiga "Energiya manbayi" mavzusini 12 ta slayd orqali tushuntirish uchun 15 daqiqa vaqt beriladi. Vaqt tugagach slaydlar yopiladi va o'yinlarga yo'llanadi.</li>
+          <li><strong>🎡 1-O'yin — Baraban Random:</strong> Baraban 100 dan 700 ballgacha sektorlarga bo'lingan. Qaysi ball tushsa (masalan 500), aynan o'sha qiyinlik va balldagi savol chiqadi.</li>
+          <li><strong>🎯 2-O'yin — 30 ta Savol-Javob:</strong> 1 dan 30 gacha raqamlangan 30 ta turli xil topshiriq (Test, To'g'ri/Noto'g'ri, Juftlash, Zanjir tuzish, Saralash).</li>
+          <li><strong>♻️ 3-O'yin — Tezkor Saralash:</strong> 45 soniyalik tezkor saralash musobaqasi. Ketma-ket to'g'ri javoblar kombo-ball beradi!</li>
+          <li><strong>🔗 4-O'yin — Energiya Juftliklari:</strong> 16 ta yopiq kartochkadan manba va stansiya juftliklarini toping (+100 ball).</li>
+          <li><strong>👥 Jamoalar:</strong> Yuqori panelda 2 jamoa nomini tahrirlash va navbatni kuzatish mumkin. Yakunda <em>"🏆 G'olib"</em> tugmasi orqali tantanali taqdirlash o'tkazing!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINNER CELEBRATION MODAL -->
+  <div class="modal-backdrop hidden" id="winnerModal" role="dialog" aria-modal="true" aria-labelledby="winnerModalTitle">
+    <div class="modal-card winner-card">
+      <div class="modal-header">
+        <h3 id="winnerModalTitle">🏆 Bellashuv Yakuniy Natijalari</h3>
+        <button type="button" class="modal-close" id="closeWinnerBtn" aria-label="Yopish">✕</button>
+      </div>
+      <div class="modal-body winner-body" id="winnerBody"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS (deferred in strict dependency order; works offline via file:// and on GitHub Pages) -->
+  <script defer src="assets/js/audio.js"></script>
+  <script defer src="assets/js/wheel-math.js"></script>
+  <script defer src="assets/js/data-slides.js"></script>
+  <script defer src="assets/js/data-baraban.js"></script>
+  <script defer src="assets/js/data-quiz30.js"></script>
+  <script defer src="assets/js/data-minigames.js"></script>
+  <script defer src="assets/js/challenge-renderer.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>

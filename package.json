@@ -1,0 +1,16 @@
+{
+  "name": "6a-energiya-manbayi-oyin",
+  "version": "1.0.0",
+  "description": "6-A sinf Tabiiy fan darsi uchun 'Energiya manbayi' mavzusida 15 daqiqalik interaktiv slaydlar, Baraban Random (100-700) va 30 ta savol-javob o'yinlari majmuasi.",
+  "scripts": {
+    "test": "node --test tests/game.test.mjs"
+  },
+  "keywords": [
+    "tabiiy-fan",
+    "energiya-manbayi",
+    "6-sinf",
+    "educational-game",
+    "uzbek"
+  ],
+  "license": "MIT"
+}
